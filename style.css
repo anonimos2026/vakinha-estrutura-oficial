@@ -1,1072 +1,433 @@
-:root {
-  --background: #f7f8f7;
-  --foreground: #17372a;
-  --green: #00c853;
-  --green-hover: #00b84d;
-  --dark-green: #075c35;
-  --dark-green-accent: #07833f;
-  --dark-heading: #133b28;
-  --muted: #66756e;
-  --line: #e2e8e4;
-  --white: #ffffff;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-serif: Georgia, serif;
-  --radius-sm: 6px;
-  --radius-md: 9px;
-  --radius-lg: 14px;
-}
+/**
+ * ====================================================================
+ * CONFIGURAÇÃO DA CAMPANHA / PÁGINA DE VENDAS
+ * ====================================================================
+ */
+const CONFIG = {
+  // Link de checkout oficial para redirecionamento direto
+  checkoutUrl: "https://pagamento.vakinhahoje.icu/Cil9qRAs",
 
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+  // Chave Pix da campanha (para cópia rápida no card lateral)
+  pixKey: "doe@ajudekaue.org",
 
-html {
-  scroll-behavior: smooth;
-  background: var(--background);
-  color-scheme: light;
-  -webkit-text-size-adjust: 100%;
-}
+  // Meta e valor arrecadado (em Reais)
+  goalAmount: 80000,
+  raisedAmount: 22457,
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  margin: 0;
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  line-height: 1.5;
-}
+  // Título e dados da campanha
+  campaignTitle: "A doença tirou de Kauê até a força para tossir. Sua mãe agora luta para não vê-lo voltar ao hospital.",
+  campaignAuthor: "Priscila e Kauê",
+  campaignLocation: "São Paulo, SP",
+  
+  // Link de compartilhamento
+  shareUrl: window.location.href,
+  shareTitle: "Ajude o Kauê | Campanha Solidária Vakinha",
+  shareText: "Por favor, conheça e ajude a história do Kauê. Qualquer ajuda faz a diferença!"
+};
 
-img, video, svg {
-  display: block;
-  max-width: 100%;
-}
+/**
+ * ====================================================================
+ * INICIALIZAÇÃO E LÓGICA DA PÁGINA (OTIMIZADO)
+ * ====================================================================
+ */
+document.addEventListener("DOMContentLoaded", () => {
+  initCampaignData();
+  initVideoPlayer();
+  initTabs();
+  initFaqAccordion();
+  initDonateButtons();
+  initShareButtons();
+  initMobileMenu();
+  initExitPopup();
+});
 
-button, input, a {
-  font: inherit;
-  color: inherit;
-}
+/**
+ * Atualiza os dados da campanha no DOM a partir do CONFIG
+ */
+function initCampaignData() {
+  const displayRaised = document.getElementById("displayRaised");
+  const displayGoal = document.getElementById("displayGoal");
+  const displayGoalText = document.getElementById("displayGoalText");
+  const displayPercent = document.getElementById("displayPercent");
+  const progressBarFill = document.getElementById("progressBarFill");
 
-button {
-  cursor: pointer;
-  border: none;
-  background: transparent;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-a {
-  text-decoration: none;
-}
-
-/* Containers */
-.container {
-  width: min(1160px, 100% - 40px);
-  margin: 0 auto;
-}
-
-/* Header & Topbar */
-.topbar {
-  background: var(--white);
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  will-change: transform;
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 64px;
-}
-
-.brand img {
-  height: 34px;
-  width: auto;
-  object-fit: contain;
-}
-
-.nav {
-  display: flex;
-  gap: 24px;
-}
-
-.nav-link {
-  font-size: 14.5px;
-  font-weight: 500;
-  color: var(--muted);
-  transition: color 0.15s ease;
-}
-
-.nav-link:hover {
-  color: var(--dark-green);
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.share-button {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: #edf7f2;
-  color: var(--dark-green);
-  border: 1px solid #d4ece0;
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  font-size: 13px;
-  font-weight: 600;
-  transition: background 0.15s ease;
-}
-
-.share-button:hover {
-  background: #ddf0e6;
-}
-
-.menu-button {
-  display: none;
-  flex-direction: column;
-  gap: 4.5px;
-  padding: 8px;
-}
-
-.menu-button span {
-  display: block;
-  width: 20px;
-  height: 2px;
-  background: var(--foreground);
-  border-radius: 2px;
-}
-
-/* Conteúdo Principal */
-.main-content {
-  padding-top: 24px;
-  padding-bottom: 60px;
-}
-
-.breadcrumb {
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 18px;
-}
-
-.breadcrumb span {
-  margin: 0 4px;
-  opacity: 0.6;
-}
-
-/* Layout em Grid (2 Colunas) */
-.campaign-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 32px;
-  align-items: start;
-}
-
-/* Cartão da Campanha */
-.campaign-card {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-}
-
-/* Bloco do Vídeo com Prompt de Áudio */
-.video-wrap {
-  position: relative;
-  background: #000;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-}
-
-.hero-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.sound-prompt {
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  background: linear-gradient(135deg, #1e599cd9, #0c2e54d9);
-  border: 1px solid #ffffff59;
-  border-radius: 16px;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 18px 26px;
-  animation: 2.2s ease-in-out infinite sound-prompt-pulse;
-  display: flex;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  box-shadow: 0 8px 24px #06162959;
-  cursor: pointer;
-  z-index: 10;
-  will-change: transform, box-shadow;
-}
-
-@keyframes sound-prompt-pulse {
-  0%, 100% {
-    box-shadow: 0 8px 24px #06162959;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  50% {
-    box-shadow: 0 8px 28px #236ebe8c;
-    transform: translate(-50%, -50%) scale(1.04);
+  if (CONFIG.goalAmount && CONFIG.raisedAmount) {
+    const percent = Math.min(100, Math.round((CONFIG.raisedAmount / CONFIG.goalAmount) * 100));
+    
+    if (displayRaised) {
+      displayRaised.textContent = formatCurrency(CONFIG.raisedAmount);
+    }
+    if (displayGoal) {
+      displayGoal.textContent = `de ${formatCurrency(CONFIG.goalAmount)}`;
+    }
+    if (displayGoalText) {
+      displayGoalText.textContent = formatCurrency(CONFIG.goalAmount);
+    }
+    if (displayPercent) {
+      displayPercent.textContent = `${percent}%`;
+    }
+    if (progressBarFill) {
+      progressBarFill.style.width = `${percent}%`;
+    }
   }
 }
 
-.sound-prompt-icon {
-  color: #fff;
-  background: #ffffff2e;
-  border-radius: 50%;
-  flex-shrink: 0;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  display: grid;
+/**
+ * Formata número em moeda Real (BRL)
+ */
+function formatCurrency(value) {
+  return "R$ " + Number(value).toLocaleString("pt-BR", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0
+  });
 }
 
-.sound-prompt-icon svg {
-  width: 24px;
-  height: 24px;
-}
+/**
+ * Constrói a URL de checkout preservando e repassando TODAS as UTMs e parâmetros da URL atual
+ */
+function getCheckoutUrlWithUtms() {
+  const baseUrl = CONFIG.checkoutUrl;
 
-.sound-prompt-text {
-  text-align: center;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  line-height: 1.25;
-  display: flex;
-}
+  try {
+    const targetUrl = new URL(baseUrl, window.location.href);
+    const currentParams = new URLSearchParams(window.location.search);
 
-.sound-prompt-text strong {
-  color: #fff;
-  font-size: 14px;
-  font-weight: 800;
-}
+    // Adiciona / atualiza todos os parâmetros de rastreamento (UTMs, src, sck, fbclid, gclid, etc.)
+    currentParams.forEach((val, key) => {
+      targetUrl.searchParams.set(key, val);
+    });
 
-.sound-prompt-text span {
-  color: #d7e6f7;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-@media (max-width: 800px) {
-  .sound-prompt {
-    padding: 14px 20px;
-  }
-  .sound-prompt-icon {
-    width: 40px;
-    height: 40px;
-  }
-  .sound-prompt-icon svg {
-    width: 20px;
-    height: 20px;
-  }
-  .sound-prompt-text strong {
-    font-size: 13px;
-  }
-  .sound-prompt-text span {
-    font-size: 11px;
+    return targetUrl.toString();
+  } catch (err) {
+    const currentQuery = window.location.search;
+    if (!currentQuery) return baseUrl;
+    const separator = baseUrl.includes("?") ? "&" : "?";
+    return baseUrl + separator + currentQuery.replace(/^\?/, "");
   }
 }
 
-/* Corpo da Campanha */
-.campaign-body {
-  padding: 24px;
+/**
+ * Redireciona o usuário para o checkout levando todas as UTMs
+ */
+function redirectToCheckout() {
+  const finalUrl = getCheckoutUrlWithUtms();
+  window.location.href = finalUrl;
 }
 
-.verified {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #eaf8f0;
-  color: var(--dark-green);
-  border-radius: 20px;
-  padding: 4px 10px;
-  font-size: 12px;
-  font-weight: 600;
-  margin-bottom: 12px;
+/**
+ * Inicializa todos os botões de doação da página para redirecionar diretamente ao checkout com UTMs
+ */
+function initDonateButtons() {
+  const donateButtons = [
+    document.getElementById("btnOpenDonateSheet"),
+    document.getElementById("btnMobileDonate"),
+    ...document.querySelectorAll(".donate-button"),
+    ...document.querySelectorAll(".mobile-donate-primary")
+  ];
+
+  donateButtons.forEach(btn => {
+    if (!btn) return;
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      redirectToCheckout();
+    });
+  });
 }
 
-.campaign-title {
-  font-family: var(--font-serif);
-  font-size: clamp(22px, 3vw, 27px);
-  line-height: 1.3;
-  color: var(--dark-heading);
-  font-weight: 700;
-  margin-bottom: 8px;
-}
+/**
+ * Controle de Vídeo e Som (Autoplay mudo + Botão de Desmutar)
+ */
+function initVideoPlayer() {
+  const video = document.getElementById("heroVideo");
+  const soundPrompt = document.getElementById("btnSoundPrompt");
 
-.campaign-title em {
-  font-style: normal;
-  color: #215c3e;
-}
+  if (!video) return;
 
-.author {
-  font-size: 13.5px;
-  color: var(--muted);
-  margin-bottom: 22px;
-}
+  video.muted = true;
+  video.play().catch(() => {});
 
-/* Abas */
-.tabs {
-  display: flex;
-  border-bottom: 1px solid var(--line);
-  gap: 20px;
-  margin-bottom: 22px;
-}
+  video.addEventListener("pause", () => {
+    if (video.paused && !video.ended) {
+      video.play().catch(() => {});
+    }
+  });
 
-.tab-btn {
-  padding: 10px 4px;
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--muted);
-  position: relative;
-  transition: color 0.15s ease;
-}
-
-.tab-btn:hover {
-  color: var(--dark-green);
-}
-
-.tab-btn.active {
-  color: var(--dark-green);
-}
-
-.tab-btn.active::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--dark-green);
-  border-radius: 2px 2px 0 0;
-}
-
-.tab-content {
-  display: none;
-}
-
-.tab-content.active {
-  display: block;
-}
-
-/* História */
-.story h2 {
-  font-size: 18px;
-  color: var(--dark-heading);
-  margin-bottom: 14px;
-  font-weight: 700;
-}
-
-.story p {
-  font-size: 15px;
-  line-height: 1.65;
-  color: #274536;
-  margin-bottom: 16px;
-}
-
-.quote-box {
-  background: #f0f7f3;
-  border-left: 3px solid var(--green);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  padding: 14px 16px;
-  margin: 20px 0;
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: var(--dark-heading);
-}
-
-.highlight-callout {
-  background: #edf8f1;
-  border: 1px solid #cce8d7;
-  border-radius: var(--radius-md);
-  padding: 14px 16px;
-  font-size: 15px;
-  color: var(--dark-green);
-}
-
-.protected-badge {
-  margin-top: 24px;
-  max-width: 340px;
-  width: 100%;
-  height: auto;
-}
-
-/* Abas vazias / extras */
-.empty-tab h2 {
-  font-size: 18px;
-  color: var(--dark-heading);
-  margin-bottom: 14px;
-}
-
-.update-card {
-  background: #f7f9f8;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: 16px;
-}
-
-.update-date {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-  display: block;
-  margin-bottom: 6px;
-}
-
-.comments-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.comment-item {
-  display: flex;
-  gap: 12px;
-  background: #f7f9f8;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: 14px;
-}
-
-.avatar {
-  width: 36px;
-  height: 36px;
-  background: #d5ecde;
-  color: var(--dark-green);
-  font-weight: 700;
-  font-size: 13px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.comment-item strong {
-  font-size: 13.5px;
-  color: var(--dark-heading);
-  display: block;
-}
-
-.comment-item span {
-  font-size: 11.5px;
-  color: var(--green);
-  font-weight: 600;
-  display: block;
-  margin-bottom: 4px;
-}
-
-.comment-item p {
-  font-size: 13.5px;
-  color: #355344;
-  margin: 0;
-}
-
-/* Card Lateral de Doação */
-.donation-card {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: 22px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  position: sticky;
-  top: 84px;
-}
-
-.progress-label {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-
-.progress-label strong {
-  font-size: 24px;
-  color: var(--dark-heading);
-  font-weight: 800;
-}
-
-.progress-label span {
-  font-size: 13.5px;
-  color: var(--muted);
-}
-
-.progress {
-  height: 8px;
-  background: #e4ece7;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-bottom: 8px;
-}
-
-.progress span {
-  display: block;
-  height: 100%;
-  background: var(--green);
-  border-radius: 20px;
-  transition: width 0.5s ease;
-}
-
-.supporters {
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 18px;
-}
-
-.supporters strong {
-  color: var(--foreground);
-}
-
-.donate-button {
-  width: 100%;
-  background: var(--green);
-  color: var(--white);
-  font-size: 16px;
-  font-weight: 700;
-  border-radius: var(--radius-md);
-  padding: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  box-shadow: 0 4px 12px rgba(0, 200, 83, 0.35);
-  transition: background 0.15s ease, transform 0.1s ease;
-}
-
-.donate-button:hover {
-  background: var(--green-hover);
-  transform: translateY(-1px);
-}
-
-.outline-button {
-  width: 100%;
-  background: transparent;
-  color: var(--foreground);
-  font-size: 14px;
-  font-weight: 600;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: 12px;
-  margin-top: 10px;
-  transition: background 0.15s ease;
-}
-
-.outline-button:hover {
-  background: #f4f6f5;
-}
-
-
-
-.secure-note {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font-size: 11.5px;
-  color: var(--muted);
-  margin-top: 14px;
-}
-
-.secure-note svg {
-  color: var(--green);
-}
-
-/* FAQ Accordion - Otimizado com Content-Visibility */
-.faq-section {
-  margin-top: 48px;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: 28px 24px;
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 350px;
-}
-
-.faq-section h2 {
-  font-size: 20px;
-  color: var(--dark-heading);
-  margin-bottom: 20px;
-  font-weight: 700;
-}
-
-.faq-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.faq-item {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-}
-
-.faq-question {
-  width: 100%;
-  text-align: left;
-  padding: 16px;
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--dark-heading);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #fafbfb;
-  transition: background 0.15s ease;
-}
-
-.faq-question:hover {
-  background: #f1f5f3;
-}
-
-.faq-icon {
-  font-size: 18px;
-  color: var(--dark-green);
-  font-weight: 700;
-}
-
-.faq-answer {
-  display: none;
-  padding: 16px;
-  background: var(--white);
-  border-top: 1px solid var(--line);
-}
-
-.faq-answer p {
-  font-size: 14px;
-  line-height: 1.6;
-  color: #3b5848;
-  margin: 0;
-}
-
-.faq-item.active .faq-answer {
-  display: block;
-}
-
-/* Rodapé - Otimizado com Content-Visibility */
-.footer {
-  background: #0d281a;
-  color: #c7ded2;
-  margin-top: 60px;
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 200px;
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 40px 0;
-  gap: 24px;
-}
-
-.footer-brand-col p {
-  font-size: 13.5px;
-  margin-top: 8px;
-}
-
-.footer-logo {
-  filter: brightness(0) invert(1);
-  height: 30px;
-  width: auto;
-}
-
-.footer-app-col h3 {
-  font-size: 15px;
-  font-weight: 700;
-  margin-bottom: 12px;
-  color: #ffffff;
-}
-
-.apps {
-  width: 180px;
-  height: auto;
-  object-fit: cover;
-  object-position: left;
-}
-
-.copyright {
-  text-align: center;
-  color: #a9c2b3;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 18px 20px;
-  font-size: 12px;
-}
-
-/* Barra Fixa Mobile */
-.mobile-donate {
-  display: none;
-}
-
-/* ====================================================================
-   POPUP DE SAÍDA (EXIT INTENT & BACK-REDIRECT) - FORÇADO & GPU ACELERADO
-   ==================================================================== */
-.exit-overlay {
-  position: fixed !important;
-  inset: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  background: rgba(10, 25, 18, 0.85) !important;
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
-  z-index: 2147483647 !important;
-  display: none !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: 16px !important;
-  box-sizing: border-box !important;
-}
-
-.exit-overlay.open {
-  display: flex !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
-}
-
-.exit-modal-card {
-  background: #ffffff !important;
-  border-radius: 20px !important;
-  width: min(100%, 540px) !important;
-  padding: 32px 28px 26px !important;
-  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45) !important;
-  position: relative !important;
-  text-align: center !important;
-  max-height: 92vh !important;
-  overflow-y: auto !important;
-  animation: popInModal 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards !important;
-}
-
-@keyframes popInModal {
-  0% {
-    transform: scale(0.85) translateY(25px);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1) translateY(0);
-    opacity: 1;
+  if (soundPrompt) {
+    soundPrompt.addEventListener("click", () => {
+      video.muted = false;
+      video.volume = 1.0;
+      video.play().catch(() => {});
+      soundPrompt.style.display = "none";
+    });
   }
 }
 
-.exit-close-btn {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: #f1f4f8;
-  color: #64748b;
-  font-size: 24px;
-  line-height: 1;
-  display: grid;
-  place-items: center;
-  border: 1px solid #e2e8f0;
-  cursor: pointer;
-  transition: all 0.15s ease;
+/**
+ * Abas de Navegação (Sobre / Atualizações / Comentários)
+ */
+function initTabs() {
+  const tabButtons = document.querySelectorAll(".tab-btn");
+  const tabContents = document.querySelectorAll(".tab-content");
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const tabTarget = btn.getAttribute("data-tab");
+
+      tabButtons.forEach(b => b.classList.remove("active"));
+      tabContents.forEach(c => c.classList.remove("active"));
+
+      btn.classList.add("active");
+      const targetContent = document.getElementById(`tab-${tabTarget}`);
+      if (targetContent) {
+        targetContent.classList.add("active");
+      }
+    });
+  });
 }
 
-.exit-close-btn:hover {
-  background: #e2e8f0;
-  color: #0f172a;
+/**
+ * FAQ Accordion (Expandir / Recolher Dúvidas)
+ */
+function initFaqAccordion() {
+  const faqItems = document.querySelectorAll(".faq-item");
+
+  faqItems.forEach(item => {
+    const questionBtn = item.querySelector(".faq-question");
+    const icon = item.querySelector(".faq-icon");
+
+    if (questionBtn) {
+      questionBtn.addEventListener("click", () => {
+        const isActive = item.classList.contains("active");
+
+        faqItems.forEach(otherItem => {
+          otherItem.classList.remove("active");
+          const otherBtn = otherItem.querySelector(".faq-question");
+          const otherIcon = otherItem.querySelector(".faq-icon");
+          if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+          if (otherIcon) otherIcon.textContent = "+";
+        });
+
+        if (!isActive) {
+          item.classList.add("active");
+          questionBtn.setAttribute("aria-expanded", "true");
+          if (icon) icon.textContent = "−";
+        } else {
+          item.classList.remove("active");
+          questionBtn.setAttribute("aria-expanded", "false");
+          if (icon) icon.textContent = "+";
+        }
+      });
+    }
+  });
 }
 
-.exit-icon-wrap {
-  width: 58px;
-  height: 58px;
-  background: #fee2e2;
-  border-radius: 50%;
-  margin: 0 auto 12px;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.2);
-}
 
-.exit-heart-pulse {
-  font-size: 28px;
-  display: inline-block;
-  animation: pulse-heart 1.2s infinite ease-in-out;
-  will-change: transform;
-}
 
-@keyframes pulse-heart {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.25);
-  }
-}
+/**
+ * ====================================================================
+ * POPUP DE SAÍDA (EXIT INTENT & BACK-REDIRECT) - FORÇADO & MULTI-GATILHO
+ * ====================================================================
+ */
+function initExitPopup() {
+  const exitModal = document.getElementById("exitModal");
+  const btnClose = document.getElementById("btnCloseExitModal");
+  const btnDismiss = document.getElementById("btnExitDismiss");
+  const btnDonate = document.getElementById("btnExitDonate");
 
-.exit-alert-tag {
-  display: inline-block;
-  background: #fef2f2;
-  color: #b91c1c;
-  border: 1px solid #fecaca;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.8px;
-  padding: 4px 12px;
-  border-radius: 20px;
-  margin-bottom: 12px;
-}
+  if (!exitModal) return;
 
-.exit-title {
-  color: #111827;
-  font-size: clamp(20px, 3.5vw, 24px);
-  font-weight: 800;
-  line-height: 1.25;
-  margin: 0 0 14px;
-  letter-spacing: -0.4px;
-}
+  let isPopupOpen = false;
+  let cooldown = false;
 
-.exit-title span {
-  color: #dc2626;
-  text-decoration: underline;
-  text-decoration-color: #fca5a5;
-  text-underline-offset: 4px;
-}
-
-.exit-description {
-  color: #4b5563;
-  font-size: 14.5px;
-  line-height: 1.6;
-  margin: 0 0 16px;
-}
-
-.exit-callout-box {
-  background: #f0fdf4;
-  border: 1.5px dashed #86efac;
-  border-radius: 12px;
-  padding: 14px 16px;
-  margin: 0 0 20px;
-  text-align: left;
-}
-
-.exit-callout-box p {
-  color: #166534;
-  font-size: 13.5px;
-  line-height: 1.55;
-  margin: 0;
-}
-
-.exit-callout-box strong {
-  color: #14532d;
-}
-
-.exit-callout-box em {
-  font-style: normal;
-  font-weight: 800;
-  background: #dcfce7;
-  padding: 1px 5px;
-  border-radius: 4px;
-}
-
-.exit-cta-btn {
-  width: 100%;
-  background: var(--green);
-  color: #ffffff;
-  border-radius: 12px;
-  padding: 16px 20px;
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: 0.3px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  box-shadow: 0 8px 24px rgba(0, 200, 83, 0.4);
-  animation: pulse-exit-btn 2s infinite ease-in-out;
-  transition: all 0.2s ease;
-  cursor: pointer;
-  will-change: transform, box-shadow;
-}
-
-.exit-cta-btn:hover {
-  background: var(--green-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(0, 200, 83, 0.5);
-}
-
-.exit-cta-btn .btn-arrow {
-  font-size: 20px;
-  transition: transform 0.15s ease;
-}
-
-.exit-cta-btn:hover .btn-arrow {
-  transform: translateX(4px);
-}
-
-@keyframes pulse-exit-btn {
-  0%, 100% {
-    box-shadow: 0 8px 24px rgba(0, 200, 83, 0.4);
-  }
-  50% {
-    box-shadow: 0 8px 30px rgba(0, 200, 83, 0.65);
-  }
-}
-
-.exit-dismiss-link {
-  display: block;
-  width: 100%;
-  color: #94a3b8;
-  font-size: 13px;
-  font-weight: 600;
-  margin-top: 14px;
-  padding: 6px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color 0.15s ease;
-}
-
-.exit-dismiss-link:hover {
-  color: #64748b;
-}
-
-.exit-security-badges {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  color: #94a3b8;
-  font-size: 11px;
-  font-weight: 600;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid #f1f5f9;
-}
-
-/* Toast Notification */
-.toast-notification {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%) translateY(100px);
-  background: #111827;
-  color: #ffffff;
-  font-size: 13.5px;
-  font-weight: 600;
-  padding: 12px 20px;
-  border-radius: 30px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-  z-index: 999999;
-  opacity: 0;
-  pointer-events: none;
-  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
-  will-change: transform, opacity;
-}
-
-.toast-notification.show {
-  transform: translateX(-50%) translateY(0);
-  opacity: 1;
-}
-
-/* Responsividade Mobile */
-@media (max-width: 900px) {
-  .campaign-layout {
-    grid-template-columns: 1fr;
-    gap: 24px;
+  function openExitPopup() {
+    if (isPopupOpen || cooldown) return;
+    isPopupOpen = true;
+    exitModal.classList.add("open");
+    document.body.style.overflow = "hidden";
   }
 
-  .donation-card {
-    position: static;
+  function closeExitPopup() {
+    isPopupOpen = false;
+    exitModal.classList.remove("open");
+    document.body.style.overflow = "";
+
+    // Cooldown de 4 segundos para não incomodar instantaneamente, mas rearmar se tentar sair de novo
+    cooldown = true;
+    setTimeout(() => {
+      cooldown = false;
+    }, 4000);
   }
 
-  .nav {
-    display: none;
+  // 1. Gatilho Desktop: Movimento do cursor para fora do topo ou abas
+  document.addEventListener("mouseleave", (e) => {
+    if (e.clientY <= 80) {
+      openExitPopup();
+    }
+  });
+
+  document.addEventListener("mouseout", (e) => {
+    if ((!e.relatedTarget && !e.toElement) || e.clientY <= 60) {
+      openExitPopup();
+    }
+  });
+
+  // 2. Perda de foco da janela (usuário clicou na barra de endereços, outra aba ou fora da janela)
+  window.addEventListener("blur", () => {
+    openExitPopup();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      openExitPopup();
+    }
+  });
+
+  // 3. Gatilho Mobile & Desktop: Interceptação do botão Voltar (Back-Redirect Trap)
+  function armHistoryTrap() {
+    try {
+      window.history.pushState({ trap: 1 }, "", window.location.href);
+      window.history.pushState({ trap: 2 }, "", window.location.href);
+    } catch (e) {}
   }
 
-  .nav.open {
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: var(--white);
-    padding: 18px 24px;
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  armHistoryTrap();
+
+  // Reativa o trap em qualquer clique ou toque na tela
+  window.addEventListener("click", armHistoryTrap, { passive: true });
+  window.addEventListener("touchstart", armHistoryTrap, { passive: true });
+
+  window.addEventListener("popstate", () => {
+    openExitPopup();
+    armHistoryTrap();
+  });
+
+  // 4. Gatilho de Rolagem Rápida para o Topo (Gesto comum de saída no celular)
+  let lastScrollY = window.scrollY;
+  let reachedBottom = false;
+
+  window.addEventListener("scroll", () => {
+    const currentY = window.scrollY;
+    if (currentY > 300) {
+      reachedBottom = true;
+    }
+    if (reachedBottom && currentY < 80 && (lastScrollY - currentY > 120)) {
+      openExitPopup();
+    }
+    lastScrollY = currentY;
+  }, { passive: true });
+
+  // 5. Botão de Doação do Popup de Saída -> Redireciona diretamente para o checkout com UTMs
+  if (btnDonate) {
+    btnDonate.addEventListener("click", (e) => {
+      e.preventDefault();
+      closeExitPopup();
+      redirectToCheckout();
+    });
   }
 
-  .menu-button {
-    display: flex;
-  }
+  if (btnClose) btnClose.addEventListener("click", closeExitPopup);
+  if (btnDismiss) btnDismiss.addEventListener("click", closeExitPopup);
 
-  .mobile-donate {
-    display: flex;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: var(--white);
-    padding: 12px 16px;
-    border-top: 1px solid var(--line);
-    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.08);
-    z-index: 60;
-    gap: 10px;
-    will-change: transform;
-  }
+  exitModal.addEventListener("click", (e) => {
+    if (e.target === exitModal) {
+      closeExitPopup();
+    }
+  });
 
-  .mobile-donate-primary {
-    flex: 2;
-    background: var(--green);
-    color: var(--white);
-    font-weight: 700;
-    font-size: 15px;
-    border-radius: var(--radius-md);
-    padding: 13px;
-  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && exitModal.classList.contains("open")) {
+      closeExitPopup();
+    }
+  });
 
-  .mobile-donate-secondary {
-    flex: 1;
-    background: #edf7f2;
-    color: var(--dark-green);
-    font-weight: 600;
-    font-size: 14px;
-    border: 1px solid #d4ece0;
-    border-radius: var(--radius-md);
-    padding: 13px;
-  }
-
-  .main-content {
-    padding-bottom: 80px;
-  }
-
-  .footer-inner {
-    flex-direction: column;
-    text-align: center;
-    gap: 20px;
-  }
+  // Disponibiliza funções globais para teste imediato
+  window.openExitPopup = openExitPopup;
+  window.closeExitPopup = closeExitPopup;
 }
 
-@media (max-width: 600px) {
-  .exit-modal-card {
-    padding: 24px 18px 20px;
-  }
-  .exit-title {
-    font-size: 19px;
-  }
-  .exit-cta-btn {
-    font-size: 14.5px;
-    padding: 14px;
-  }
+/**
+ * Botões de Compartilhar (Web Share API ou Copiar Link)
+ */
+function initShareButtons() {
+  const shareButtons = [
+    document.getElementById("btnShareHeader"),
+    document.getElementById("btnShareSidebar"),
+    document.getElementById("btnMobileShare")
+  ];
+
+  shareButtons.forEach(btn => {
+    if (!btn) return;
+    btn.addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: CONFIG.shareTitle,
+            text: CONFIG.shareText,
+            url: CONFIG.shareUrl
+          });
+        } catch (err) {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(CONFIG.shareUrl);
+          showToast("Link da campanha copiado!");
+        } catch (err) {
+          copyFallback(CONFIG.shareUrl);
+          showToast("Link da campanha copiado!");
+        }
+      }
+    });
+  });
+}
+
+/**
+ * Menu Hamburguer Mobile
+ */
+function initMobileMenu() {
+  const btnToggle = document.getElementById("btnToggleMenu");
+  const nav = document.getElementById("mainNav");
+  const navLinks = document.querySelectorAll(".nav-link");
+
+  if (!btnToggle || !nav) return;
+
+  btnToggle.addEventListener("click", () => {
+    nav.classList.toggle("open");
+  });
+
+  navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("open");
+    });
+  });
+}
+
+/**
+ * Notificação Toast Flutuante
+ */
+function showToast(message) {
+  const toast = document.getElementById("toastNotification");
+  if (!toast) return;
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2500);
+}
+
+/**
+ * Fallback para cópia em navegadores sem navigator.clipboard
+ */
+function copyFallback(text) {
+  const textArea = document.createElement("textarea");
+  textArea.value = text;
+  textArea.style.position = "fixed";
+  textArea.style.opacity = "0";
+  document.body.appendChild(textArea);
+  textArea.focus();
+  textArea.select();
+  try {
+    document.execCommand("copy");
+  } catch (err) {}
+  document.body.removeChild(textArea);
 }
