@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajude o Kauê | Campanha Solidária</title>
+  <meta name="description" content="Ajude o Kauê na sua luta pela saúde. Faça sua doação com segurança e ajude a salvar uma vida." />
+  <meta name="theme-color" content="#075c35" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-B7MHON1X55aofBDRfcIos014KJLNE1.png" type="image/png" />
+
+  <!-- Performance: DNS Prefetch & Preconnect para CDNs externas -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+  <link rel="dns-prefetch" href="https://pub-310f169d3ef64f8395ce558f549ce67d.r2.dev" />
+  <link rel="dns-prefetch" href="https://hebbkx1anhila5yf.public.blob.vercel-storage.com" />
+  <link rel="dns-prefetch" href="https://pagamento.vakinhahoje.icu" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://pub-310f169d3ef64f8395ce558f549ce67d.r2.dev" crossorigin />
+
+  <!-- Google Fonts: Inter com display=swap para renderização instantânea de texto -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Preload do CSS Principal -->
+  <link rel="preload" href="style.css" as="style" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="antialiased">
+
+  <!-- Shell do Site -->
+  <div class="site-shell">
+    
+    <!-- Topbar / Cabeçalho -->
+    <header class="topbar">
+      <div class="container header-inner">
+        <a class="brand" href="#inicio" aria-label="Página inicial Vakinha">
+          <img 
+            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-B7MHON1X55aofBDRfcIos014KJLNE1.png" 
+            alt="Vakinha Logo" 
+            width="120" 
+            height="34" 
+            fetchpriority="high" 
+            decoding="async" 
+          />
+        </a>
+
+        <nav class="nav" id="mainNav" aria-label="Navegação principal">
+          <a href="#inicio" class="nav-link">Início</a>
+          <a href="#sobre" class="nav-link">Sobre a campanha</a>
+          <a href="#duvidas" class="nav-link">Dúvidas</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="share-button" id="btnShareHeader" aria-label="Compartilhar campanha">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span>Compartilhar</span>
+          </button>
+          
+          <button class="menu-button" id="btnToggleMenu" aria-label="Abrir menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main id="inicio" class="container main-content">
+      <div class="breadcrumb">
+        Histórias Únicas <span>/</span> Campanhas
+      </div>
+
+      <!-- Layout da Campanha: Coluna Principal (História/Vídeo) e Coluna Lateral (Card de Doação) -->
+      <section class="campaign-layout">
+        
+        <!-- Cartão da Campanha -->
+        <div class="campaign-card">
+          
+          <!-- Bloco do Vídeo com Prompt de Áudio -->
+          <div class="video-wrap">
+            <video 
+              id="heroVideo" 
+              class="hero-image hero-video" 
+              src="https://pub-310f169d3ef64f8395ce558f549ce67d.r2.dev/Hist%C3%B3rias%20%C3%9Anicas%20-%20Ajude%20o%20Kau%C3%AA.mp4" 
+              autoplay 
+              loop 
+              muted 
+              playsinline
+              webkit-playsinline="true"
+              preload="auto"
+              disablepictureinpicture
+              onloadeddata="this.play()"
+              aria-label="Vídeo da campanha"
+            ></video>
+
+            <!-- Botão pulsante para ativar som do vídeo -->
+            <button type="button" class="sound-prompt" id="btnSoundPrompt">
+              <span class="sound-prompt-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path>
+                  <path d="M16.5 8.5c1.2 1.2 1.2 5.8 0 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                  <path d="M19 6c2.5 2.5 2.5 9.5 0 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                </svg>
+              </span>
+              <span class="sound-prompt-text">
+                <strong>Seu vídeo já começou</strong>
+                <span>Clique para ouvir</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Corpo do Conteúdo -->
+          <div class="campaign-body">
+            <div class="verified">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Plataforma verificada e segura</span>
+            </div>
+
+            <h1 class="campaign-title">
+              A doença tirou de Kauê até a força para tossir. 
+              <em>Sua mãe agora luta para não vê-lo voltar ao hospital.</em>
+            </h1>
+
+            <p class="author">
+              Campanha de <strong>Priscila e Kauê</strong> · Saúde & Família · São Paulo, SP
+            </p>
+
+            <!-- Abas Interativas -->
+            <div class="tabs" role="tablist">
+              <button class="tab-btn active" data-tab="sobre">Sobre</button>
+              <button class="tab-btn" data-tab="atualizacoes">Atualizações</button>
+              <button class="tab-btn" data-tab="comentarios">Comentários</button>
+            </div>
+
+            <!-- Conteúdo da Aba: Sobre -->
+            <div id="tab-sobre" class="tab-content active">
+              <div id="sobre" class="story">
+                <h2>A história de Kauê e Priscila</h2>
+                <p>
+                  Meu nome é <strong>Priscila</strong>, sou mãe do <strong>Kauê</strong>, de 14 anos. Meu filho tem 
+                  <strong>Atrofia Muscular Espinhal (AME) tipo 2</strong> e passou 36 dias internado por causa de uma séria pneumonia.
+                </p>
+                <p>
+                  A doença enfraqueceu sua musculatura a ponto de Kauê <strong>não conseguir tossir sozinho</strong>. 
+                  Sem força para eliminar as secreções, elas se acumulam nos pulmões e podem provocar novas pneumonias e complicações respiratórias gravíssimas.
+                </p>
+                <p>
+                  Hoje, um equipamento chamado <strong>Cough Assist</strong> ajuda o Kauê a eliminar essas secreções. Mas existe um problema desesperador: 
+                  <strong>o aparelho é alugado e precisa ser devolvido em breve</strong>.
+                </p>
+                
+                <div class="quote-box">
+                  <strong>Depoimento da mãe:</strong> 
+                  <em>“Eu vou ter que devolver o aparelho que meu filho precisa e não sei o que vou fazer depois. Não temos condições de comprar um. E esperar pode demorar um tempo que o Kauê não tem.”</em>
+                </div>
+
+                <p>
+                  <strong>Sem esse aparelho</strong>, as secreções voltam a se acumular rapidamente e podem levá-lo de volta à UTI hospitalar. Precisamos arrecadar 
+                  <strong>R$ 80.000</strong> para comprar o equipamento próprio e adaptar a casa para os seus cuidados de saúde diários.
+                </p>
+                <p class="highlight-callout">
+                  <strong>Sua doação garante que Kauê continue respirando em segurança ao lado da sua família.</strong>
+                </p>
+
+                <img 
+                  class="protected-badge" 
+                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/do-EpqStfFgV4lKeodFPYGuSZwWrxTFGK.png" 
+                  alt="Doação protegida" 
+                  width="340" 
+                  height="42" 
+                  loading="lazy" 
+                  decoding="async" 
+                />
+              </div>
+            </div>
+
+            <!-- Conteúdo da Aba: Atualizações -->
+            <div id="tab-atualizacoes" class="tab-content">
+              <div class="empty-tab">
+                <h2>Atualizações da Campanha</h2>
+                <div class="update-card">
+                  <span class="update-date">Última atualização recentemente</span>
+                  <p>Kauê segue em tratamento contínuo com acompanhamento fisioterapêutico domiciliar. Agradecemos imensamente a todos que já colaboraram e compartilharam!</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Conteúdo da Aba: Comentários -->
+            <div id="tab-comentarios" class="tab-content">
+              <div class="empty-tab">
+                <h2>Comentários e Apoio</h2>
+                <div class="comments-list">
+                  <div class="comment-item">
+                    <div class="avatar">MC</div>
+                    <div>
+                      <strong>Maria Clara</strong>
+                      <span>Doou R$ 100,00</span>
+                      <p>“Deus abençoe o Kauê e dê forças para toda a família! Estamos em oração.”</p>
+                    </div>
+                  </div>
+                  <div class="comment-item">
+                    <div class="avatar">RF</div>
+                    <div>
+                      <strong>Rodrigo Ferreira</strong>
+                      <span>Doou R$ 50,00</span>
+                      <p>“Força guerreiro! Logo vocês vão bater essa meta.”</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Coluna Lateral Fixa: Card de Doação -->
+        <aside class="donation-card" aria-label="Informações de doação">
+          <div class="progress-label">
+            <strong id="displayRaised">R$ 22.457</strong>
+            <span id="displayGoal">de R$ 80.000</span>
+          </div>
+
+          <div class="progress" role="progressbar" aria-valuenow="49" aria-valuemin="0" aria-valuemax="100">
+            <span id="progressBarFill" style="width: 49%"></span>
+          </div>
+
+          <p class="supporters">
+            <strong id="displayPercent">49%</strong> da meta de <span id="displayGoalText">R$ 80.000</span>
+          </p>
+
+          <button class="donate-button" id="btnOpenDonateSheet">
+            Doar agora
+          </button>
+
+          <button class="outline-button" id="btnShareSidebar">
+            Compartilhar campanha
+          </button>
+
+          <!-- Caixa de Copiar Chave Pix -->
+          <div class="pix-box">
+            <div>
+              <span class="pix-label">Doe via Pix</span>
+              <strong id="pixKeyText">doe@ajudekaue.org</strong>
+            </div>
+            <button id="btnCopyPix" type="button">Copiar</button>
+          </div>
+
+          <p class="secure-note">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            Suas doações são protegidas pela Vakinha
+          </p>
+        </aside>
+
+      </section>
+
+      <!-- Seção FAQ / Dúvidas Frequentes -->
+      <section id="duvidas" class="faq-section">
+        <h2>Dúvidas frequentes</h2>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>A doação é 100% segura?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Sim. Todas as transações são criptografadas com segurança de ponta a ponta e processadas de acordo com as normas mais rigorosas do Banco Central e dos meios de pagamento.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Existe valor mínimo para doar?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Não existe valor mínimo. Toda e qualquer contribuição, independentemente da quantia, faz uma diferença imensa para salvar a vida do Kauê.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Para onde vai o valor arrecadado?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>O valor arrecadado é destinado integralmente para a compra definitiva do equipamento Cough Assist, insumos respiratórios, adaptações domiciliares essenciais e continuidade dos cuidados diários do Kauê.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Como posso acompanhar o Kauê?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>A mãe do Kauê posta atualizações periódicas diretamente na aba "Atualizações" desta página e nas redes sociais da família.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Posso cancelar minha doação?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Caso precise de suporte referente à sua contribuição, entre em contato imediatamente com nossa equipe de atendimento para receber as orientações.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand-col">
+          <img 
+            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-B7MHON1X55aofBDRfcIos014KJLNE1.png" 
+            alt="Vakinha" 
+            class="footer-logo" 
+            width="110" 
+            height="30" 
+            loading="lazy" 
+            decoding="async" 
+          />
+          <p>Transformando solidariedade em esperança.</p>
+        </div>
+
+        <div class="footer-app-col">
+          <h3>Baixe o app Vakinha</h3>
+          <img 
+            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/apps-mKzlUsta40aw2mwcC6UmKZQqTFh4EZ.png" 
+            alt="Disponível na App Store e Google Play" 
+            class="apps" 
+            width="180" 
+            height="52" 
+            loading="lazy" 
+            decoding="async" 
+          />
+        </div>
+      </div>
+
+      <div class="copyright">
+        © 2026 Vakinha. Todos os direitos reservados.
+      </div>
+    </footer>
+
+    <!-- Barra Fixa de Doação no Mobile -->
+    <div class="mobile-donate">
+      <button class="mobile-donate-primary" id="btnMobileDonate">Doar agora</button>
+      <button class="mobile-donate-secondary" id="btnMobileShare">Compartilhar</button>
+    </div>
+
+    <!-- Toast Notification para avisos (ex: Pix copiado, link copiado) -->
+    <div id="toastNotification" class="toast-notification"></div>
+
+  </div>
+
+  <!-- Modal de Saída / Exit Intent & Back-Redirect Popup (Filho direto do body para máxima prioridade) -->
+  <div class="exit-overlay" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="exit-modal-card">
+      <button class="exit-close-btn" id="btnCloseExitModal" aria-label="Fechar popup">&times;</button>
+      
+      <div class="exit-icon-wrap">
+        <span class="exit-heart-pulse">❤️</span>
+      </div>
+
+      <span class="exit-alert-tag">⚠️ ESPERE! O KAUÊ PRECISA DE VOCÊ...</span>
+
+      <h2 id="exitModalTitle" class="exit-title">
+        Não vá embora sem deixar uma <span>pequena esperança</span> de vida para o Kauê!
+      </h2>
+
+      <p class="exit-description">
+        O aparelho <strong>Cough Assist</strong> que impede que as secreções fechem as vias respiratórias do Kauê é alugado e terá que ser devolvido nos próximos dias. 
+        Sem ele, <strong>o Kauê não consegue tossir sozinho e corre risco iminente de voltar para a UTI</strong>.
+      </p>
+
+      <div class="exit-callout-box">
+        <p>
+          <strong>Você pode ser o milagre que essa mãe tanto pede a Deus.</strong><br>
+          Qualquer contribuição — seja <em>R$ 10, R$ 20 ou R$ 30</em> — faz uma diferença gigantesca para manter essa criança respirando em casa!
+        </p>
+      </div>
+
+      <button type="button" class="exit-cta-btn" id="btnExitDonate">
+        <span class="btn-text">💚 SIM! QUERO DOAR AGORA E SALVAR O KAUÊ</span>
+        <span class="btn-arrow">→</span>
+      </button>
+
+      <button type="button" class="exit-dismiss-link" id="btnExitDismiss">
+        Não posso ajudar no momento, vou fechar
+      </button>
+
+      <div class="exit-security-badges">
+        <span>🔒 Doação 100% Segura e Criptografada</span>
+        <span>•</span>
+        <span>✓ Garantia Vakinha Protegida</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Otimizado com carregamento assíncrono não-bloqueante -->
+  <script src="app.js" defer></script>
+</body>
+</html>
