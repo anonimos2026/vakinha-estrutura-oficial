@@ -573,54 +573,7 @@ a {
   background: #f4f6f5;
 }
 
-/* Caixa de Pix no Card Lateral */
-.pix-box {
-  background: #f0f7f3;
-  border: 1px solid #d3eade;
-  border-radius: var(--radius-md);
-  padding: 12px 14px;
-  margin-top: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
 
-.pix-label {
-  display: block;
-  font-size: 11px;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-
-.pix-box strong {
-  font-size: 13px;
-  color: var(--dark-heading);
-  word-break: break-all;
-}
-
-.pix-box button {
-  background: var(--white);
-  border: 1px solid #c2e0cf;
-  color: var(--dark-green);
-  font-size: 12px;
-  font-weight: 700;
-  border-radius: var(--radius-sm);
-  padding: 6px 12px;
-  transition: all 0.15s ease;
-}
-
-.pix-box button:hover {
-  background: var(--dark-green);
-  color: var(--white);
-}
-
-.pix-box button.copied {
-  background: var(--green);
-  color: var(--white);
-  border-color: var(--green);
-}
 
 .secure-note {
   display: flex;
