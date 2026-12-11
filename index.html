@@ -15,7 +15,7 @@
   <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
   <link rel="dns-prefetch" href="https://pub-310f169d3ef64f8395ce558f549ce67d.r2.dev" />
   <link rel="dns-prefetch" href="https://hebbkx1anhila5yf.public.blob.vercel-storage.com" />
-  <link rel="dns-prefetch" href="https://pagamento.vakinhahoje.icu" />
+  <link rel="dns-prefetch" href="https://selectuspay.com.br" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -181,6 +181,140 @@
     .main-content {
       padding-top: 24px;
       padding-bottom: 60px;
+    }
+
+    /* Banner de Compra Aprovada (Pós-Checkout) */
+    .order-approved-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: linear-gradient(135deg, #ecfdf3 0%, #e3f9ed 100%);
+      border: 1px solid #a7e8c2;
+      border-left: 5px solid var(--green);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0, 200, 83, 0.08);
+    }
+
+    .order-approved-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .order-approved-icon {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 200, 83, 0.25);
+      margin-top: 2px;
+    }
+
+    .order-approved-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .order-approved-content {
+      min-width: 0;
+    }
+
+    .order-approved-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--dark-green);
+      background: rgba(0, 200, 83, 0.14);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .order-approved-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--dark-heading);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .order-approved-text {
+      font-size: 14px;
+      color: #1f4d36;
+      line-height: 1.5;
+    }
+
+    .order-approved-status {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      border: 1px solid #bcebd0;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      color: var(--dark-green);
+      box-shadow: 0 2px 8px rgba(7, 92, 53, 0.06);
+    }
+
+    .order-clock-icon {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #e8f8ef;
+      color: var(--dark-green-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .order-clock-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .order-clock-hand {
+      transform-origin: 12px 12px;
+      animation: clock-tick 8s linear infinite;
+    }
+
+    @keyframes clock-tick {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .order-status-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .order-status-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--dark-heading);
+      line-height: 1.25;
+    }
+
+    .order-status-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--dark-green-accent);
+      line-height: 1.25;
     }
 
     .breadcrumb {
@@ -1083,6 +1217,27 @@
       }
     }
 
+    @media (max-width: 768px) {
+      .order-approved-banner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+        gap: 14px;
+      }
+
+      .order-approved-title {
+        font-size: 16px;
+      }
+
+      .order-approved-text {
+        font-size: 13.5px;
+      }
+
+      .order-approved-status {
+        width: 100%;
+      }
+    }
+
     @media (max-width: 600px) {
       .exit-modal-card {
         padding: 24px 18px 20px;
@@ -1094,6 +1249,556 @@
         font-size: 14.5px;
         padding: 14px;
       }
+    }
+
+    /* Modal de Doação Estilo Vakinha + QR Code PIX (SelectusPay) */
+    .pix-checkout-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.6);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+
+    .pix-checkout-overlay.open {
+      display: flex;
+    }
+
+    .pix-checkout-card {
+      position: relative;
+      width: 100%;
+      max-width: 448px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      color: #111827;
+      border-radius: 16px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      animation: vkModalFadeIn 0.2s ease-out;
+    }
+
+    @keyframes vkModalFadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .vk-modal-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px 12px;
+      background: rgba(255, 255, 255, 0.96);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .vk-modal-logo {
+      height: 32px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .pix-modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9ca3af;
+      font-size: 22px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .pix-modal-close:hover {
+      background: #f3f4f6;
+      color: #4b5563;
+    }
+
+    .vk-modal-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .vk-section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 12px;
+    }
+
+    .vk-amount-input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      background: #ffffff;
+    }
+
+    .vk-amount-input-wrap:focus-within {
+      border-color: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.12);
+    }
+
+    .vk-currency-prefix {
+      color: #9ca3af;
+      font-weight: 500;
+      margin-right: 8px;
+      font-size: 16px;
+    }
+
+    .vk-amount-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #111827;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .vk-presets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .vk-preset-btn {
+      position: relative;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 12px 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #4b5563;
+      background: #ffffff;
+      transition: all 0.15s ease;
+    }
+
+    .vk-preset-btn:hover {
+      border-color: #86efac;
+      background: rgba(240, 253, 244, 0.6);
+    }
+
+    .vk-preset-btn.active {
+      border-color: #22c55e;
+      background: #f0fdf4;
+      color: #15803d;
+      box-shadow: 0 1px 4px rgba(34, 197, 94, 0.18);
+    }
+
+    .vk-popular-pill {
+      position: absolute;
+      top: -9px;
+      right: 8px;
+      background: #22c55e;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    .vk-pix-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid #22c55e;
+      color: #16a34a;
+      border-radius: 9999px;
+      padding: 7px 18px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .vk-pix-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: #22c55e;
+      animation: vkPulse 1.5s infinite;
+    }
+
+    @keyframes vkPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .vk-bumps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .vk-bump-card {
+      border: 2px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: #ffffff;
+      transition: all 0.15s ease;
+    }
+
+    .vk-bump-card:hover {
+      border-color: #86efac;
+    }
+
+    .vk-bump-card.active {
+      border-color: #22c55e;
+      background: #f0fdf4;
+      transform: scale(1.02);
+      box-shadow: 0 2px 8px rgba(34, 197, 94, 0.14);
+    }
+
+    .vk-bump-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .vk-bump-icon.amber { background: #fffbeb; color: #f59e0b; }
+    .vk-bump-icon.pink { background: #fdf2f8; color: #ec4899; }
+    .vk-bump-icon.purple { background: #faf5ff; color: #a855f7; }
+
+    .vk-bump-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: #374151;
+      line-height: 1.25;
+    }
+
+    .vk-bump-price {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+
+    .vk-summary-box {
+      background: #f9fafb;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vk-summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .vk-summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+      padding-top: 8px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .pix-error-box {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .pix-error-box.show {
+      display: block;
+    }
+
+    .vk-submit-btn {
+      width: 100%;
+      background: #22c55e;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: 12px;
+      padding: 15px 18px;
+      box-shadow: 0 10px 20px rgba(34, 197, 94, 0.25);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .vk-submit-btn:hover:not(:disabled) {
+      background: #16a34a;
+    }
+
+    .vk-submit-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .vk-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .vk-supporters-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .vk-avatar-stack {
+      display: flex;
+    }
+
+    .vk-avatar-stack img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 2px solid #ffffff;
+      object-fit: cover;
+      margin-left: -10px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    .vk-avatar-stack img:first-child {
+      margin-left: 0;
+    }
+
+    .vk-supporters-count {
+      font-size: 14px;
+      font-weight: 600;
+      color: #4b5563;
+    }
+
+    .vk-security-card {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .vk-security-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: #22c55e;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .vk-security-card p {
+      font-size: 13.5px;
+      color: #166534;
+      line-height: 1.35;
+    }
+
+    /* Etapa QR Code PIX */
+    .vk-qr-status-head {
+      text-align: center;
+    }
+
+    .vk-qr-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
+      background: #dcfce7;
+      color: #16a34a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .vk-qr-circle.confirmed {
+      background: #22c55e;
+      color: #ffffff;
+      animation: vkBounce 1s infinite;
+    }
+
+    @keyframes vkBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .vk-qr-heading {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .vk-qr-heading.confirmed {
+      color: #15803d;
+    }
+
+    .vk-qr-sub {
+      font-size: 13.5px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    .vk-qr-amount-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .vk-qr-amount-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #16a34a;
+      margin-bottom: 4px;
+    }
+
+    .vk-qr-amount-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: #15803d;
+    }
+
+    .vk-qr-frame-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .vk-qr-frame {
+      background: #ffffff;
+      border: 2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .vk-qr-frame img {
+      width: 200px;
+      height: 200px;
+      object-fit: contain;
+    }
+
+    .vk-copy-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6b7280;
+      margin-bottom: 8px;
+    }
+
+    .vk-copy-code-preview {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 11px;
+      color: #6b7280;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      word-break: break-all;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .vk-copy-btn {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: #22c55e;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+
+    .vk-copy-btn:hover {
+      background: #16a34a;
+    }
+
+    .vk-steps-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .vk-steps-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+
+    .vk-steps-list {
+      font-size: 11.5px;
+      color: #6b7280;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .vk-expire-note {
+      text-align: center;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .vk-expire-note strong {
+      color: #4b5563;
+    }
+
+    .vk-qr-actions-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .vk-link-muted {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #6b7280;
+      text-decoration: underline;
+    }
+
+    .vk-link-muted:hover {
+      color: #15803d;
     }
   </style>
 </head>
@@ -1139,6 +1844,38 @@
 
     <!-- Conteúdo Principal -->
     <main id="inicio" class="container main-content">
+      <!-- Aviso de Compra Aprovada -->
+      <section class="order-approved-banner" role="status" aria-label="Status do pedido">
+        <div class="order-approved-left">
+          <div class="order-approved-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div class="order-approved-content">
+            <span class="order-approved-badge">Pedido confirmado</span>
+            <h2 class="order-approved-title">Compra aprovada com sucesso!</h2>
+            <p class="order-approved-text">
+              O seu pedido já está sendo separado e encaminhado para o seu endereço. Aproveite para conhecer a campanha abaixo — caso queira fazer uma doação para apoiar a nossa ONG, qualquer contribuição faz a diferença.
+            </p>
+          </div>
+        </div>
+
+        <div class="order-approved-status">
+          <div class="order-clock-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"></circle>
+              <path d="M12 7v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path class="order-clock-hand" d="M12 12l3.5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="order-status-info">
+            <span class="order-status-label">Envio em andamento</span>
+            <span class="order-status-sub">Encaminhando ao seu endereço</span>
+          </div>
+        </div>
+      </section>
+
       <div class="breadcrumb">
         Histórias Únicas <span>/</span> Campanhas
       </div>
@@ -1465,10 +2202,178 @@
     </div>
   </div>
 
+  <!-- Modal de Checkout PIX Estilo Vakinha (SelectusPay) -->
+  <div class="pix-checkout-overlay" id="pixCheckoutModal" role="dialog" aria-modal="true" aria-label="Contribuição via PIX">
+    <div class="pix-checkout-card">
+      <div class="vk-modal-topbar">
+        <img
+          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-B7MHON1X55aofBDRfcIos014KJLNE1.png"
+          alt="Vakinha"
+          class="vk-modal-logo"
+        />
+        <button type="button" class="pix-modal-close" id="btnClosePixModal" aria-label="Fechar janela de doação">&times;</button>
+      </div>
+
+      <!-- Etapa 1: Seleção de valor + adicionais -->
+      <div class="vk-modal-body" id="pixStepForm">
+        <div>
+          <h3 class="vk-section-title">Valor da contribuição</h3>
+          <div class="vk-amount-input-wrap">
+            <span class="vk-currency-prefix">R$</span>
+            <input type="text" inputmode="numeric" id="vkAmountInput" class="vk-amount-input" value="0,00" aria-label="Valor da contribuição em reais" />
+          </div>
+          <div class="vk-presets-grid">
+            <button type="button" class="vk-preset-btn" data-preset="30">R$ 30,00</button>
+            <button type="button" class="vk-preset-btn" data-preset="50">R$ 50,00</button>
+            <button type="button" class="vk-preset-btn" data-preset="75">
+              <span class="vk-popular-pill">Mais Escolhido</span>
+              R$ 75,00
+            </button>
+            <button type="button" class="vk-preset-btn" data-preset="100">R$ 100,00</button>
+            <button type="button" class="vk-preset-btn" data-preset="200">R$ 200,00</button>
+            <button type="button" class="vk-preset-btn" data-preset="500">R$ 500,00</button>
+            <button type="button" class="vk-preset-btn" data-preset="750">R$ 750,00</button>
+            <button type="button" class="vk-preset-btn" data-preset="1000">R$ 1.000,00</button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="vk-section-title">Forma de pagamento</h3>
+          <span class="vk-pix-pill">
+            <span class="vk-pix-dot" aria-hidden="true"></span>
+            PIX
+          </span>
+        </div>
+
+        <div>
+          <h3 class="vk-section-title">Ajude MUITO MAIS turbinando sua doação 💚</h3>
+          <div class="vk-bumps-grid">
+            <button type="button" class="vk-bump-card" data-bump-price="10" data-bump-label="Multiplicador de impacto">
+              <div class="vk-bump-icon amber" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              </div>
+              <span class="vk-bump-label">Multiplicador de impacto</span>
+              <span class="vk-bump-price">R$ 10,00</span>
+            </button>
+
+            <button type="button" class="vk-bump-card" data-bump-price="15" data-bump-label="Vitaminas básicas">
+              <div class="vk-bump-icon pink" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+              </div>
+              <span class="vk-bump-label">Vitaminas básicas</span>
+              <span class="vk-bump-price">R$ 15,00</span>
+            </button>
+
+            <button type="button" class="vk-bump-card" data-bump-price="34" data-bump-label="Doar cesta básica">
+              <div class="vk-bump-icon purple" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path></svg>
+              </div>
+              <span class="vk-bump-label">Doar cesta básica</span>
+              <span class="vk-bump-price">R$ 34,00</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="vk-summary-box">
+          <div class="vk-summary-row">
+            <span>Contribuição:</span>
+            <span id="vkSummaryBase">R$ 0,00</span>
+          </div>
+          <div class="vk-summary-total">
+            <span>Total:</span>
+            <span id="vkSummaryTotal">R$ 0,00</span>
+          </div>
+        </div>
+
+        <div class="pix-error-box" id="pixErrorBox" role="alert"></div>
+
+        <button type="button" class="vk-submit-btn" id="btnGeneratePix">
+          CONTRIBUIR
+        </button>
+
+        <div class="vk-supporters-row">
+          <div class="vk-avatar-stack">
+            <img src="assets/apoiador-1.png" alt="Apoiador 1" />
+            <img src="assets/apoiador-2.png" alt="Apoiador 2" />
+            <img src="assets/apoiador-3.png" alt="Apoiador 3" />
+            <img src="assets/apoiador-4.png" alt="Apoiador 4" />
+            <img src="assets/apoiador-5.png" alt="Apoiador 5" />
+            <img src="assets/apoiador-6.png" alt="Apoiador 6" />
+          </div>
+          <span class="vk-supporters-count">+1.542 apoiadores</span>
+        </div>
+
+        <div class="vk-security-card">
+          <div class="vk-security-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path><path d="m9 12 2 2 4-4"></path></svg>
+          </div>
+          <p>Garantimos uma <strong>experiência segura</strong> para todos os nossos doadores.</p>
+        </div>
+      </div>
+
+      <!-- Etapa 2: QR Code PIX Gerado -->
+      <div class="vk-modal-body" id="pixStepQr" style="display: none;">
+        <div class="vk-qr-status-head">
+          <div class="vk-qr-circle" id="vkQrStatusCircle" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          </div>
+          <h3 class="vk-qr-heading" id="vkQrStatusTitle">PIX Gerado!</h3>
+          <p class="vk-qr-sub" id="vkQrStatusSub">Escaneie o QR Code ou copie o código para pagar</p>
+        </div>
+
+        <div class="vk-qr-amount-box">
+          <p class="vk-qr-amount-label">Valor a pagar</p>
+          <p class="vk-qr-amount-value" id="pixDisplayAmount">R$ 0,00</p>
+        </div>
+
+        <div class="vk-qr-frame-wrap">
+          <div class="vk-qr-frame">
+            <img id="pixQrImage" alt="QR Code PIX" />
+          </div>
+        </div>
+
+        <div>
+          <p class="vk-copy-label">Pix Copia e Cola</p>
+          <div class="vk-copy-code-preview" id="pixCopyCodePreview"></div>
+          <button type="button" class="vk-copy-btn" id="btnCopyPixCode">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+            <span id="btnCopyPixText">Copiar código</span>
+          </button>
+        </div>
+
+        <div class="vk-steps-box">
+          <p class="vk-steps-title">📱 Como pagar com Pix Copia e Cola:</p>
+          <ol class="vk-steps-list">
+            <li>Copie o código clicando no botão acima</li>
+            <li>Abra o app do seu banco</li>
+            <li>Escolha pagar com <strong>Pix</strong></li>
+            <li>Selecione <strong>"Pix Copia e Cola"</strong></li>
+            <li>Cole o código e confirme o pagamento</li>
+          </ol>
+        </div>
+
+        <p class="vk-expire-note">⏱ O código PIX expira em <strong id="vkExpireText">30 minutos</strong></p>
+
+        <div class="vk-qr-actions-row">
+          <button type="button" class="vk-link-muted" id="btnCheckPixNow">Já paguei, verificar</button>
+          <button type="button" class="vk-link-muted" id="btnBackToPixForm">Alterar valor</button>
+        </div>
+
+        <div class="vk-security-card">
+          <div class="vk-security-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path><path d="m9 12 2 2 4-4"></path></svg>
+          </div>
+          <p>Pagamento <strong>100% seguro</strong> via PIX. Confirmação instantânea.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- JavaScript Embutido (Garante 100% de execução sem depender de caminhos de arquivos externos) -->
   <script>
     const CONFIG = {
-      checkoutUrl: "https://pagamento.vakinhahoje.icu/Cil9qRAs",
+      createPaymentEndpoint: "/api/pix/create",
+      paymentStatusEndpoint: "/api/pix/status",
       goalAmount: 80000,
       raisedAmount: 22457,
       campaignTitle: "A doença tirou de Kauê até a força para tossir. Sua mãe agora luta para não vê-lo voltar ao hospital.",
@@ -1485,6 +2390,7 @@
       initTabs();
       initFaqAccordion();
       initDonateButtons();
+      initPixCheckoutModal();
       initShareButtons();
       initMobileMenu();
       initExitPopup();
@@ -1514,26 +2420,297 @@
       });
     }
 
-    function getCheckoutUrlWithUtms() {
-      const baseUrl = CONFIG.checkoutUrl;
-      try {
-        const targetUrl = new URL(baseUrl, window.location.href);
-        const currentParams = new URLSearchParams(window.location.search);
-        currentParams.forEach((val, key) => {
-          targetUrl.searchParams.set(key, val);
-        });
-        return targetUrl.toString();
-      } catch (err) {
-        const currentQuery = window.location.search;
-        if (!currentQuery) return baseUrl;
-        const separator = baseUrl.includes("?") ? "&" : "?";
-        return baseUrl + separator + currentQuery.replace(/^\?/, "");
+    function getCookieValue(name) {
+      const match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
+      return match ? decodeURIComponent(match[2]) : null;
+    }
+
+    function getTrackingParams() {
+      const params = new URLSearchParams(window.location.search);
+      return {
+        utm_source: params.get("utm_source"),
+        utm_medium: params.get("utm_medium"),
+        utm_campaign: params.get("utm_campaign"),
+        utm_content: params.get("utm_content"),
+        utm_term: params.get("utm_term"),
+        placement: params.get("placement"),
+        fbc: getCookieValue("_fbc") || params.get("fbc"),
+        fbp: getCookieValue("_fbp") || params.get("fbp"),
+        ttclid: getCookieValue("ttclid") || params.get("ttclid")
+      };
+    }
+
+    function formatBrlFromReais(reais) {
+      return Number(reais).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    let pixModalState = {
+      baseAmount: 0,
+      selectedBumps: new Set(),
+      currentTxId: null,
+      currentPixCode: "",
+      pollTimer: null
+    };
+
+    function openPixCheckout() {
+      const modal = document.getElementById("pixCheckoutModal");
+      if (!modal) return;
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function stopPixTimers() {
+      if (pixModalState.pollTimer) {
+        clearInterval(pixModalState.pollTimer);
+        pixModalState.pollTimer = null;
       }
     }
 
-    function redirectToCheckout() {
-      const finalUrl = getCheckoutUrlWithUtms();
-      window.location.href = finalUrl;
+    function resetPixModalView() {
+      stopPixTimers();
+      pixModalState.currentTxId = null;
+      pixModalState.currentPixCode = "";
+      const stepForm = document.getElementById("pixStepForm");
+      const stepQr = document.getElementById("pixStepQr");
+      if (stepForm) stepForm.style.display = "flex";
+      if (stepQr) stepQr.style.display = "none";
+      const circle = document.getElementById("vkQrStatusCircle");
+      const title = document.getElementById("vkQrStatusTitle");
+      const sub = document.getElementById("vkQrStatusSub");
+      if (circle) circle.classList.remove("confirmed");
+      if (title) {
+        title.classList.remove("confirmed");
+        title.textContent = "PIX Gerado!";
+      }
+      if (sub) sub.textContent = "Escaneie o QR Code ou copie o código para pagar";
+    }
+
+    function closePixCheckout() {
+      const modal = document.getElementById("pixCheckoutModal");
+      if (!modal) return;
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+      resetPixModalView();
+    }
+
+    function initPixCheckoutModal() {
+      const modal = document.getElementById("pixCheckoutModal");
+      if (!modal) return;
+
+      const btnClose = document.getElementById("btnClosePixModal");
+      const stepForm = document.getElementById("pixStepForm");
+      const stepQr = document.getElementById("pixStepQr");
+      const amountInput = document.getElementById("vkAmountInput");
+      const presetButtons = modal.querySelectorAll(".vk-preset-btn");
+      const bumpCards = modal.querySelectorAll(".vk-bump-card");
+      const summaryBase = document.getElementById("vkSummaryBase");
+      const summaryTotal = document.getElementById("vkSummaryTotal");
+      const submitBtn = document.getElementById("btnGeneratePix");
+      const errorBox = document.getElementById("pixErrorBox");
+      const copyPreview = document.getElementById("pixCopyCodePreview");
+      const btnCopyPix = document.getElementById("btnCopyPixCode");
+      const btnCopyText = document.getElementById("btnCopyPixText");
+      const btnBackToForm = document.getElementById("btnBackToPixForm");
+      const btnCheckNow = document.getElementById("btnCheckPixNow");
+
+      function getBumpsTotal() {
+        let sum = 0;
+        pixModalState.selectedBumps.forEach((idx) => {
+          const card = bumpCards[idx];
+          if (card) sum += Number(card.getAttribute("data-bump-price") || 0);
+        });
+        return sum;
+      }
+
+      function getGrandTotal() {
+        return pixModalState.baseAmount + getBumpsTotal();
+      }
+
+      function syncAmountUi() {
+        amountInput.value = pixModalState.baseAmount === 0
+          ? "0,00"
+          : pixModalState.baseAmount.toFixed(2).replace(".", ",");
+        presetButtons.forEach((btn) => {
+          const val = Number(btn.getAttribute("data-preset"));
+          btn.classList.toggle("active", val === pixModalState.baseAmount);
+        });
+        summaryBase.textContent = formatBrlFromReais(pixModalState.baseAmount);
+        summaryTotal.textContent = formatBrlFromReais(getGrandTotal());
+      }
+
+      function showPixError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.add("show");
+      }
+
+      function clearPixError() {
+        errorBox.textContent = "";
+        errorBox.classList.remove("show");
+      }
+
+      function markPaymentConfirmed() {
+        stopPixTimers();
+        const circle = document.getElementById("vkQrStatusCircle");
+        const title = document.getElementById("vkQrStatusTitle");
+        const sub = document.getElementById("vkQrStatusSub");
+        if (circle) circle.classList.add("confirmed");
+        if (title) {
+          title.classList.add("confirmed");
+          title.textContent = "Pagamento Confirmado! ✅";
+        }
+        if (sub) sub.textContent = "Seu pagamento foi recebido com sucesso";
+        showToast("Pagamento PIX confirmado! ✅");
+      }
+
+      async function checkPaymentStatus(manual = false) {
+        if (!pixModalState.currentTxId) return;
+        try {
+          const res = await fetch(`${CONFIG.paymentStatusEndpoint}/${encodeURIComponent(pixModalState.currentTxId)}`);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data.status === "approved") {
+            markPaymentConfirmed();
+          } else if (data.status === "expired") {
+            stopPixTimers();
+            showToast("O código PIX expirou. Gere um novo.");
+          } else if (manual) {
+            showToast("Pagamento ainda pendente. Aguarde alguns instantes.");
+          }
+        } catch (_) {}
+      }
+
+      amountInput.addEventListener("input", () => {
+        const digits = amountInput.value.replace(/\D/g, "");
+        pixModalState.baseAmount = Number(digits) / 100;
+        clearPixError();
+        syncAmountUi();
+      });
+
+      presetButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pixModalState.baseAmount = Number(btn.getAttribute("data-preset"));
+          clearPixError();
+          syncAmountUi();
+        });
+      });
+
+      bumpCards.forEach((card, idx) => {
+        card.addEventListener("click", () => {
+          if (pixModalState.selectedBumps.has(idx)) {
+            pixModalState.selectedBumps.delete(idx);
+            card.classList.remove("active");
+          } else {
+            pixModalState.selectedBumps.add(idx);
+            card.classList.add("active");
+          }
+          clearPixError();
+          syncAmountUi();
+        });
+      });
+
+      submitBtn.addEventListener("click", async () => {
+        clearPixError();
+        const totalReais = getGrandTotal();
+        if (totalReais < 10) {
+          return showPixError("O valor mínimo para contribuição é R$ 10,00.");
+        }
+
+        const amountCents = Math.round(totalReais * 100);
+        const tracking = getTrackingParams();
+        const selectedItems = [];
+        if (pixModalState.baseAmount > 0) {
+          selectedItems.push({
+            title: "Contribuição Campanha Kauê",
+            unit_price: Math.round(pixModalState.baseAmount * 100),
+            quantity: 1
+          });
+        }
+        pixModalState.selectedBumps.forEach((idx) => {
+          const card = bumpCards[idx];
+          if (!card) return;
+          const label = card.getAttribute("data-bump-label") || "Adicional";
+          const priceCents = Math.round(Number(card.getAttribute("data-bump-price") || 0) * 100);
+          selectedItems.push({ title: label, unit_price: priceCents, quantity: 1 });
+        });
+
+        const payload = {
+          amount: amountCents,
+          title: `Doação Campanha Kauê - ${formatBrlFromReais(totalReais)}`,
+          items: selectedItems,
+          ...Object.fromEntries(Object.entries(tracking).filter(([, v]) => Boolean(v)))
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "GERANDO PIX...";
+
+        try {
+          const response = await fetch(CONFIG.createPaymentEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          const data = await response.json();
+          if (!response.ok || !data.pix || !data.pix.qr_code) {
+            throw new Error(data.message || "Erro ao gerar PIX.");
+          }
+
+          pixModalState.currentTxId = data.id;
+          pixModalState.currentPixCode = data.pix.qr_code;
+          document.getElementById("pixDisplayAmount").textContent = formatBrlFromReais(amountCents / 100);
+          copyPreview.textContent = data.pix.qr_code;
+
+          const qrImg = document.getElementById("pixQrImage");
+          if (data.pix.qr_code_base64) {
+            qrImg.src = data.pix.qr_code_base64.startsWith("data:")
+              ? data.pix.qr_code_base64
+              : `data:image/png;base64,${data.pix.qr_code_base64}`;
+            qrImg.style.display = "block";
+          } else {
+            qrImg.style.display = "none";
+          }
+
+          stepForm.style.display = "none";
+          stepQr.style.display = "flex";
+          stopPixTimers();
+          pixModalState.pollTimer = setInterval(() => checkPaymentStatus(false), 5000);
+        } catch (err) {
+          showPixError(err.message || "Erro ao gerar PIX. Tente novamente.");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "CONTRIBUIR";
+        }
+      });
+
+      btnCopyPix.addEventListener("click", async () => {
+        const code = pixModalState.currentPixCode;
+        if (!code) return;
+        try {
+          await navigator.clipboard.writeText(code);
+        } catch (_) {
+          copyFallback(code);
+        }
+        if (btnCopyText) btnCopyText.textContent = "Copiado!";
+        showToast("Código PIX copiado!");
+        setTimeout(() => {
+          if (btnCopyText) btnCopyText.textContent = "Copiar código";
+        }, 3000);
+      });
+
+      btnBackToForm.addEventListener("click", () => resetPixModalView());
+      btnCheckNow.addEventListener("click", () => checkPaymentStatus(true));
+      btnClose.addEventListener("click", closePixCheckout);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closePixCheckout();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("open")) closePixCheckout();
+      });
+
+      syncAmountUi();
     }
 
     function initDonateButtons() {
@@ -1548,7 +2725,7 @@
         if (!btn) return;
         btn.addEventListener("click", (e) => {
           e.preventDefault();
-          redirectToCheckout();
+          openPixCheckout();
         });
       });
     }
@@ -1637,7 +2814,8 @@
       let cooldown = false;
 
       function openExitPopup() {
-        if (isPopupOpen || cooldown) return;
+        const pixModal = document.getElementById("pixCheckoutModal");
+        if (isPopupOpen || cooldown || (pixModal && pixModal.classList.contains("open"))) return;
         isPopupOpen = true;
         exitModal.classList.add("open");
         document.body.style.overflow = "hidden";
@@ -1695,7 +2873,7 @@
         btnDonate.addEventListener("click", (e) => {
           e.preventDefault();
           closeExitPopup();
-          redirectToCheckout();
+          openPixCheckout();
         });
       }
 

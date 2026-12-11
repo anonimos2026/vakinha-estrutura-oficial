@@ -4,11 +4,9 @@
  * ====================================================================
  */
 const CONFIG = {
-  // Link de checkout oficial para redirecionamento direto
-  checkoutUrl: "https://pagamento.vakinhahoje.icu/Cil9qRAs",
-
-  // Chave Pix da campanha (para cópia rápida no card lateral)
-  pixKey: "doe@ajudekaue.org",
+  // Endpoints locais do backend integrado à SelectusPay
+  createPaymentEndpoint: "/api/pix/create",
+  paymentStatusEndpoint: "/api/pix/status",
 
   // Meta e valor arrecadado (em Reais)
   goalAmount: 80000,
@@ -36,6 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initTabs();
   initFaqAccordion();
   initDonateButtons();
+  initPixCheckoutModal();
   initShareButtons();
   initMobileMenu();
   initExitPopup();
@@ -83,39 +82,306 @@ function formatCurrency(value) {
 }
 
 /**
- * Constrói a URL de checkout preservando e repassando TODAS as UTMs e parâmetros da URL atual
+ * Lê um cookie do navegador pelo nome (ex: _fbp, _fbc, ttclid)
  */
-function getCheckoutUrlWithUtms() {
-  const baseUrl = CONFIG.checkoutUrl;
+function getCookieValue(name) {
+  const match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
+  return match ? decodeURIComponent(match[2]) : null;
+}
 
-  try {
-    const targetUrl = new URL(baseUrl, window.location.href);
-    const currentParams = new URLSearchParams(window.location.search);
+/**
+ * Coleta parâmetros UTM e cookies de rastreamento para envio à SelectusPay
+ */
+function getTrackingParams() {
+  const params = new URLSearchParams(window.location.search);
+  return {
+    utm_source: params.get("utm_source"),
+    utm_medium: params.get("utm_medium"),
+    utm_campaign: params.get("utm_campaign"),
+    utm_content: params.get("utm_content"),
+    utm_term: params.get("utm_term"),
+    placement: params.get("placement"),
+    fbc: getCookieValue("_fbc") || params.get("fbc"),
+    fbp: getCookieValue("_fbp") || params.get("fbp"),
+    ttclid: getCookieValue("ttclid") || params.get("ttclid")
+  };
+}
 
-    // Adiciona / atualiza todos os parâmetros de rastreamento (UTMs, src, sck, fbclid, gclid, etc.)
-    currentParams.forEach((val, key) => {
-      targetUrl.searchParams.set(key, val);
-    });
+function formatBrlFromReais(reais) {
+  return Number(reais).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
+}
 
-    return targetUrl.toString();
-  } catch (err) {
-    const currentQuery = window.location.search;
-    if (!currentQuery) return baseUrl;
-    const separator = baseUrl.includes("?") ? "&" : "?";
-    return baseUrl + separator + currentQuery.replace(/^\?/, "");
+let pixModalState = {
+  baseAmount: 0,
+  selectedBumps: new Set(),
+  currentTxId: null,
+  currentPixCode: "",
+  pollTimer: null
+};
+
+function openPixCheckout() {
+  const modal = document.getElementById("pixCheckoutModal");
+  if (!modal) return;
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function stopPixTimers() {
+  if (pixModalState.pollTimer) {
+    clearInterval(pixModalState.pollTimer);
+    pixModalState.pollTimer = null;
   }
 }
 
-/**
- * Redireciona o usuário para o checkout levando todas as UTMs
- */
-function redirectToCheckout() {
-  const finalUrl = getCheckoutUrlWithUtms();
-  window.location.href = finalUrl;
+function resetPixModalView() {
+  stopPixTimers();
+  pixModalState.currentTxId = null;
+  pixModalState.currentPixCode = "";
+  const stepForm = document.getElementById("pixStepForm");
+  const stepQr = document.getElementById("pixStepQr");
+  if (stepForm) stepForm.style.display = "flex";
+  if (stepQr) stepQr.style.display = "none";
+  const circle = document.getElementById("vkQrStatusCircle");
+  const title = document.getElementById("vkQrStatusTitle");
+  const sub = document.getElementById("vkQrStatusSub");
+  if (circle) circle.classList.remove("confirmed");
+  if (title) {
+    title.classList.remove("confirmed");
+    title.textContent = "PIX Gerado!";
+  }
+  if (sub) sub.textContent = "Escaneie o QR Code ou copie o código para pagar";
+}
+
+function closePixCheckout() {
+  const modal = document.getElementById("pixCheckoutModal");
+  if (!modal) return;
+  modal.classList.remove("open");
+  document.body.style.overflow = "";
+  resetPixModalView();
+}
+
+function initPixCheckoutModal() {
+  const modal = document.getElementById("pixCheckoutModal");
+  if (!modal) return;
+
+  const btnClose = document.getElementById("btnClosePixModal");
+  const stepForm = document.getElementById("pixStepForm");
+  const stepQr = document.getElementById("pixStepQr");
+  const amountInput = document.getElementById("vkAmountInput");
+  const presetButtons = modal.querySelectorAll(".vk-preset-btn");
+  const bumpCards = modal.querySelectorAll(".vk-bump-card");
+  const summaryBase = document.getElementById("vkSummaryBase");
+  const summaryTotal = document.getElementById("vkSummaryTotal");
+  const submitBtn = document.getElementById("btnGeneratePix");
+  const errorBox = document.getElementById("pixErrorBox");
+  const copyPreview = document.getElementById("pixCopyCodePreview");
+  const btnCopyPix = document.getElementById("btnCopyPixCode");
+  const btnCopyText = document.getElementById("btnCopyPixText");
+  const btnBackToForm = document.getElementById("btnBackToPixForm");
+  const btnCheckNow = document.getElementById("btnCheckPixNow");
+
+  function getBumpsTotal() {
+    let sum = 0;
+    pixModalState.selectedBumps.forEach((idx) => {
+      const card = bumpCards[idx];
+      if (card) sum += Number(card.getAttribute("data-bump-price") || 0);
+    });
+    return sum;
+  }
+
+  function getGrandTotal() {
+    return pixModalState.baseAmount + getBumpsTotal();
+  }
+
+  function syncAmountUi() {
+    amountInput.value = pixModalState.baseAmount === 0
+      ? "0,00"
+      : pixModalState.baseAmount.toFixed(2).replace(".", ",");
+    presetButtons.forEach((btn) => {
+      const val = Number(btn.getAttribute("data-preset"));
+      btn.classList.toggle("active", val === pixModalState.baseAmount);
+    });
+    summaryBase.textContent = formatBrlFromReais(pixModalState.baseAmount);
+    summaryTotal.textContent = formatBrlFromReais(getGrandTotal());
+  }
+
+  function showPixError(msg) {
+    errorBox.textContent = msg;
+    errorBox.classList.add("show");
+  }
+
+  function clearPixError() {
+    errorBox.textContent = "";
+    errorBox.classList.remove("show");
+  }
+
+  function markPaymentConfirmed() {
+    stopPixTimers();
+    const circle = document.getElementById("vkQrStatusCircle");
+    const title = document.getElementById("vkQrStatusTitle");
+    const sub = document.getElementById("vkQrStatusSub");
+    if (circle) circle.classList.add("confirmed");
+    if (title) {
+      title.classList.add("confirmed");
+      title.textContent = "Pagamento Confirmado! ✅";
+    }
+    if (sub) sub.textContent = "Seu pagamento foi recebido com sucesso";
+    showToast("Pagamento PIX confirmado! ✅");
+  }
+
+  async function checkPaymentStatus(manual = false) {
+    if (!pixModalState.currentTxId) return;
+    try {
+      const res = await fetch(`${CONFIG.paymentStatusEndpoint}/${encodeURIComponent(pixModalState.currentTxId)}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.status === "approved") {
+        markPaymentConfirmed();
+      } else if (data.status === "expired") {
+        stopPixTimers();
+        showToast("O código PIX expirou. Gere um novo.");
+      } else if (manual) {
+        showToast("Pagamento ainda pendente. Aguarde alguns instantes.");
+      }
+    } catch (_) {}
+  }
+
+  amountInput.addEventListener("input", () => {
+    const digits = amountInput.value.replace(/\D/g, "");
+    pixModalState.baseAmount = Number(digits) / 100;
+    clearPixError();
+    syncAmountUi();
+  });
+
+  presetButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      pixModalState.baseAmount = Number(btn.getAttribute("data-preset"));
+      clearPixError();
+      syncAmountUi();
+    });
+  });
+
+  bumpCards.forEach((card, idx) => {
+    card.addEventListener("click", () => {
+      if (pixModalState.selectedBumps.has(idx)) {
+        pixModalState.selectedBumps.delete(idx);
+        card.classList.remove("active");
+      } else {
+        pixModalState.selectedBumps.add(idx);
+        card.classList.add("active");
+      }
+      clearPixError();
+      syncAmountUi();
+    });
+  });
+
+  submitBtn.addEventListener("click", async () => {
+    clearPixError();
+    const totalReais = getGrandTotal();
+    if (totalReais < 10) {
+      return showPixError("O valor mínimo para contribuição é R$ 10,00.");
+    }
+
+    const amountCents = Math.round(totalReais * 100);
+    const tracking = getTrackingParams();
+    const selectedItems = [];
+    if (pixModalState.baseAmount > 0) {
+      selectedItems.push({
+        title: "Contribuição Campanha Kauê",
+        unit_price: Math.round(pixModalState.baseAmount * 100),
+        quantity: 1
+      });
+    }
+    pixModalState.selectedBumps.forEach((idx) => {
+      const card = bumpCards[idx];
+      if (!card) return;
+      const label = card.getAttribute("data-bump-label") || "Adicional";
+      const priceCents = Math.round(Number(card.getAttribute("data-bump-price") || 0) * 100);
+      selectedItems.push({ title: label, unit_price: priceCents, quantity: 1 });
+    });
+
+    const payload = {
+      amount: amountCents,
+      title: `Doação Campanha Kauê - ${formatBrlFromReais(totalReais)}`,
+      items: selectedItems,
+      ...Object.fromEntries(Object.entries(tracking).filter(([, v]) => Boolean(v)))
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "GERANDO PIX...";
+
+    try {
+      const response = await fetch(CONFIG.createPaymentEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await response.json();
+      if (!response.ok || !data.pix || !data.pix.qr_code) {
+        throw new Error(data.message || "Erro ao gerar PIX.");
+      }
+
+      pixModalState.currentTxId = data.id;
+      pixModalState.currentPixCode = data.pix.qr_code;
+      document.getElementById("pixDisplayAmount").textContent = formatBrlFromReais(amountCents / 100);
+      copyPreview.textContent = data.pix.qr_code;
+
+      const qrImg = document.getElementById("pixQrImage");
+      if (data.pix.qr_code_base64) {
+        qrImg.src = data.pix.qr_code_base64.startsWith("data:")
+          ? data.pix.qr_code_base64
+          : `data:image/png;base64,${data.pix.qr_code_base64}`;
+        qrImg.style.display = "block";
+      } else {
+        qrImg.style.display = "none";
+      }
+
+      stepForm.style.display = "none";
+      stepQr.style.display = "flex";
+      stopPixTimers();
+      pixModalState.pollTimer = setInterval(() => checkPaymentStatus(false), 5000);
+    } catch (err) {
+      showPixError(err.message || "Erro ao gerar PIX. Tente novamente.");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "CONTRIBUIR";
+    }
+  });
+
+  btnCopyPix.addEventListener("click", async () => {
+    const code = pixModalState.currentPixCode;
+    if (!code) return;
+    try {
+      await navigator.clipboard.writeText(code);
+    } catch (_) {
+      copyFallback(code);
+    }
+    if (btnCopyText) btnCopyText.textContent = "Copiado!";
+    showToast("Código PIX copiado!");
+    setTimeout(() => {
+      if (btnCopyText) btnCopyText.textContent = "Copiar código";
+    }, 3000);
+  });
+
+  btnBackToForm.addEventListener("click", () => resetPixModalView());
+  btnCheckNow.addEventListener("click", () => checkPaymentStatus(true));
+  btnClose.addEventListener("click", closePixCheckout);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closePixCheckout();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("open")) closePixCheckout();
+  });
+
+  syncAmountUi();
 }
 
 /**
- * Inicializa todos os botões de doação da página para redirecionar diretamente ao checkout com UTMs
+ * Inicializa todos os botões de doação da página para abrir o checkout PIX SelectusPay
  */
 function initDonateButtons() {
   const donateButtons = [
@@ -129,7 +395,7 @@ function initDonateButtons() {
     if (!btn) return;
     btn.addEventListener("click", (e) => {
       e.preventDefault();
-      redirectToCheckout();
+      openPixCheckout();
     });
   });
 }
@@ -240,7 +506,8 @@ function initExitPopup() {
   let cooldown = false;
 
   function openExitPopup() {
-    if (isPopupOpen || cooldown) return;
+    const pixModal = document.getElementById("pixCheckoutModal");
+    if (isPopupOpen || cooldown || (pixModal && pixModal.classList.contains("open"))) return;
     isPopupOpen = true;
     exitModal.classList.add("open");
     document.body.style.overflow = "hidden";
@@ -316,12 +583,12 @@ function initExitPopup() {
     lastScrollY = currentY;
   }, { passive: true });
 
-  // 5. Botão de Doação do Popup de Saída -> Redireciona diretamente para o checkout com UTMs
+  // 5. Botão de Doação do Popup de Saída -> Abre o checkout PIX SelectusPay
   if (btnDonate) {
     btnDonate.addEventListener("click", (e) => {
       e.preventDefault();
       closeExitPopup();
-      redirectToCheckout();
+      openPixCheckout();
     });
   }
 
